@@ -1,0 +1,160 @@
+/*
+ * Theme tokens. The names follow docs/design/README.md (bg/surface becomes --bg-surface).
+ * The values are those of the Figma variables signed off on 27 October 2026 as the baseline
+ * (light: "Light Modern with navy banner"; dark: "Dark Operations with top menu"). The IFALink
+ * corporate identity replaces them when received; the names stay. This is the only file that
+ * holds colours. Tenant branding overrides a small allow-listed set of these at run time
+ * (src/stores/branding.ts) and never edits this file.
+ *
+ * Dark values appear twice: once for an explicit choice, once for the system preference
+ * when the user has made no choice. `data-theme-scope` holds one mode's values inside a part of
+ * the page, whatever the user's mode (the branding preview shows the banner in both).
+ *
+ * Not defined in Figma, derived in the same family: status-success-soft, status-info and
+ * status-info-soft (both modes).
+ *
+ * Contrast (WCAG 2.1 AA, 4.5:1 for normal text) was computed for every text token against the
+ * surfaces it is used on. Figma values that failed were adjusted minimally:
+ *   light --text-muted     #6b7280 -> #676e7c  (on bg-subtle 4.30 -> 4.56; on bg-app 4.43 -> 4.69)
+ *   dark  --text-muted     #6f7c95 -> #7d8aa3  (on bg-subtle 3.73 -> 4.50; on bg-surface 4.13 -> 5.00)
+ * All other pairs pass as supplied, for example light status-success on status-success-soft 4.57,
+ * status-warning on status-warning-soft 4.51, accent-text on accent-soft 7.19, text-on-nav-muted on
+ * bg-nav 6.60; dark text-on-nav-muted on bg-nav 5.27, accent-text on accent-soft 7.71. Dark
+ * text-on-nav-muted is used on bg-nav only (4.24 on nav-active), never on the active item.
+ */
+:root,
+[data-theme-scope='light'] {
+  color-scheme: light;
+
+  --bg-app: #f3f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef2f8;
+  --bg-nav: #1f3864;
+  --nav-active: #2e4e86;
+
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #676e7c;
+  --text-on-nav: #ffffff;
+  --text-on-nav-muted: #b6c4de;
+  --text-on-accent: #ffffff;
+
+  --accent-primary: #2f5aa8;
+  --accent-soft: #e3ecf9;
+  --accent-text: #244a8f;
+
+  --border-default: #e1e7ef;
+  --border-strong: #c9d3e1;
+
+  --status-success: #15803d;
+  --status-success-soft: #dcfce7;
+  --status-warning: #b45309;
+  --status-warning-soft: #fef3c7;
+  --status-danger: #b42318;
+  --status-danger-soft: #fee4e2;
+  --status-info: #1f5fa6;
+  --status-info-soft: #e0eefb;
+
+  --chart-1: #2f5aa8;
+  --chart-2: #8fb1e3;
+  --chart-3: #d9a441;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+}
+
+:root[data-theme='dark'],
+[data-theme-scope='dark'] {
+  color-scheme: dark;
+
+  --bg-app: #0b1220;
+  --bg-surface: #121a2b;
+  --bg-subtle: #18233a;
+  --bg-nav: #0e1626;
+  --nav-active: #18284a;
+
+  --text-primary: #e6eaf2;
+  --text-secondary: #9aa6bc;
+  --text-muted: #7d8aa3;
+  --text-on-nav: #d3dcec;
+  --text-on-nav-muted: #7e8ba4;
+  --text-on-accent: #04130d;
+
+  --accent-primary: #10b981;
+  --accent-soft: #0d2d23;
+  --accent-text: #34d399;
+
+  --border-default: #243049;
+  --border-strong: #33415e;
+
+  --status-success: #34d399;
+  --status-success-soft: #0e2f22;
+  --status-warning: #fbbf24;
+  --status-warning-soft: #33270a;
+  --status-danger: #f87171;
+  --status-danger-soft: #3a1616;
+  --status-info: #60a5fa;
+  --status-info-soft: #12284a;
+
+  --chart-1: #10b981;
+  --chart-2: #0e7c5a;
+  --chart-3: #60a5fa;
+
+  --radius-card: 10px;
+  --radius-control: 8px;
+  --radius-pill: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --bg-app: #0b1220;
+    --bg-surface: #121a2b;
+    --bg-subtle: #18233a;
+    --bg-nav: #0e1626;
+    --nav-active: #18284a;
+
+    --text-primary: #e6eaf2;
+    --text-secondary: #9aa6bc;
+    --text-muted: #7d8aa3;
+    --text-on-nav: #d3dcec;
+    --text-on-nav-muted: #7e8ba4;
+    --text-on-accent: #04130d;
+
+    --accent-primary: #10b981;
+    --accent-soft: #0d2d23;
+    --accent-text: #34d399;
+
+    --border-default: #243049;
+    --border-strong: #33415e;
+
+    --status-success: #34d399;
+    --status-success-soft: #0e2f22;
+    --status-warning: #fbbf24;
+    --status-warning-soft: #33270a;
+    --status-danger: #f87171;
+    --status-danger-soft: #3a1616;
+    --status-info: #60a5fa;
+    --status-info-soft: #12284a;
+
+    --chart-1: #10b981;
+    --chart-2: #0e7c5a;
+    --chart-3: #60a5fa;
+
+    --radius-card: 10px;
+    --radius-control: 8px;
+    --radius-pill: 6px;
+  }
+}
+
+/*
+ * Motion (IFALink-qe10). Short transitions for dialogs, panels and new list rows; base.css turns them off under
+ * prefers-reduced-motion. The same in light and dark.
+ */
+:root {
+  --motion-duration-short: 150ms;
+  --motion-duration-medium: 200ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}

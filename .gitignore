@@ -1,0 +1,44 @@
+# Secrets and local configuration: never committed
+.env
+.env.*
+**/appsettings.*.local.json
+**/secrets.json
+*.pfx
+*.pem
+*.key
+
+# Sign-in configuration is supplied per environment, never committed
+public/config.json
+
+# Build output
+bin/
+obj/
+dist/
+node_modules/
+TestResults/
+*.trx
+.vs/
+.idea/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local databases and containers
+*.db
+.docker/
+
+# Verification output
+artifacts/
+playwright-report/
+playwright-report-deployed/
+# Saved sessions of the deployed smoke suite's test accounts (tokens and cookies): never committed
+.smoke-auth/
+test-results/
+coverage/
+*.tsbuildinfo
+# End-to-end system test runs: the evidence packs are handed over, not committed; the baseline state is per run
+test-evidence/
+e2e-system/.state/

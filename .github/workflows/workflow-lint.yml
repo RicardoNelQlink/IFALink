@@ -1,0 +1,42 @@
+name: Workflow lint
+
+# Lints the GitHub Actions configuration (ADR-0035): actionlint for workflow errors (with shellcheck on the
+# run scripts), and zizmor for insecure patterns (unpinned actions, excessive permissions, template
+# injection, persisted credentials). Fails on any actionlint error and on any zizmor finding of severity
+# high. Only on pull requests that change the workflows or the Dependabot configuration.
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - '.github/workflows/**'
+      - '.github/dependabot.yml'
+
+# Cancel a superseded run of the same pull request; keep event types apart.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Pinned by version and digest. Change only by pull request.
+  ACTIONLINT_IMAGE: rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+  ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor:1.31.1@sha256:42d409dbb851d4c5d35a058cf042b828bea1e3f2884378c526eb0974780e18d9
+
+jobs:
+  workflow-lint:
+    name: Workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: actionlint
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo "$ACTIONLINT_IMAGE" -color=false
+
+      # Offline: the audits that call the GitHub API are not run, so no token is passed to the container.
+      - name: zizmor
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo "$ZIZMOR_IMAGE" --offline --min-severity high --no-progress .github

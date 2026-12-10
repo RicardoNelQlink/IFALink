@@ -1,0 +1,31 @@
+name: Pull request text
+
+# The attribution guard in ci.yml checks the title and description only when a
+# pull request is opened or pushed to. This workflow repeats that check on every
+# edit as well, so text changed after opening is checked and a corrected
+# description clears the failure without a new commit. No checkout: it reads the
+# event payload only.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+    branches: [development, main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  pull-request-text:
+    name: Pull request text
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check pull request title and body
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s\n%s' "$PR_TITLE" "$PR_BODY" | grep -i -E '(claude|anthropic|co-authored-by|generated with|copilot|chatgpt|openai|ai[- ]assist|ai[- ]generated)'; then
+            echo "::error::Pull request title or body contains attribution or AI references."; exit 1; fi

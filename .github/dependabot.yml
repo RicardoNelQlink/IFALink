@@ -1,0 +1,61 @@
+# Dependency updates (ADR-0035, the Deis standard configuration). Pull requests target development, never
+# main, and each one needs the local gate summary and a review like any other pull request. A major update
+# gets its own work item, a reading of its release notes and its own gate.
+# A release is proposed once it is a week old (cooldown), so a broken or withdrawn release is usually
+# caught upstream first; security updates are not delayed by it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    target-branch: development
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      vue-and-vite:
+        patterns: ["vue", "vue-router", "pinia", "vite", "@vitejs/*", "vue-tsc", "typescript"]
+      testing:
+        patterns: ["vitest", "@vitest/*", "jsdom", "@playwright/*", "playwright*", "@axe-core/*", "@vue/test-utils"]
+      lint:
+        patterns: ["eslint", "eslint-*", "typescript-eslint", "@vue/eslint-config-*"]
+    ignore:
+      # typescript-eslint 8.72 reports new no-deprecated errors on existing code (vue-router scrollBehavior, matchMedia addListener); wait for a work item that fixes them.
+      - dependency-name: "typescript-eslint"
+        versions: [">=8.72.0"]
+      # typescript stays below 6.1 (ADR-0014): typescript-eslint supports <6.1.0 only; 7.x waits for a decision record.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # @microsoft/signalr follows the .NET major (ADR-0022); the API is on .NET 8, so stay on 8.x.
+      - dependency-name: "@microsoft/signalr"
+        update-types: ["version-update:semver-major"]
+      # @types/node must match the Node 22 runtime pinned in .nvmrc and engines (ADR-0014).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    target-branch: development
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    target-branch: development
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    ignore:
+      # Node stays on the 22 LTS line (ADR-0014); 25 is not an LTS release.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+      # nginx-unprivileged stays on the stable (even) 1.30 line; 1.31 is mainline.
+      - dependency-name: "nginxinc/nginx-unprivileged"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]

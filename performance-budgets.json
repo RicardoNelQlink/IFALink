@@ -1,0 +1,12 @@
+{
+  "unit": "1 KB is 1024 bytes. Sizes are gzip, as scripts/check-bundle-budget.mjs measures them after the build (ADR-0068).",
+  "firstPageKb": 165,
+  "chunkKb": 30,
+  "exceptions": [
+    {
+      "name": "ReportPager",
+      "limitKb": 175,
+      "reason": "The report pager holds the charting library and is larger than everything the first page loads; reducing it is IFALink-h05p. The limit is the build of 3 December 2026 plus headroom."
+    }
+  ]
+}

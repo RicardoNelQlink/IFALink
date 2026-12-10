@@ -1,0 +1,21 @@
+# Code owners of the security-sensitive paths (ADR-0035). Branch protection on development and main
+# requires a review from a code owner for a pull request that changes any of them. Other paths have no
+# code owner and follow the normal review rule.
+
+# Authentication, session and authorisation in the browser (the API enforces it again)
+/src/auth/                                       @DeisTech/ifalink-code-owners
+/src/session/                                    @DeisTech/ifalink-code-owners
+/src/router/guard.ts                             @DeisTech/ifalink-code-owners
+/src/api/client.ts                               @DeisTech/ifalink-code-owners
+
+# Content-Security-Policy, headers and the runtime configuration of the image
+/nginx.conf                                      @DeisTech/ifalink-code-owners
+/docker/                                         @DeisTech/ifalink-code-owners
+/Dockerfile                                      @DeisTech/ifalink-code-owners
+
+# Workflows, the gate and the scans
+/.github/                                        @DeisTech/ifalink-code-owners
+/scripts/                                        @DeisTech/ifalink-code-owners
+/.trivyignore                                    @DeisTech/ifalink-code-owners
+/sonar-project.properties                        @DeisTech/ifalink-code-owners
+/performance-budgets.json                        @DeisTech/ifalink-code-owners

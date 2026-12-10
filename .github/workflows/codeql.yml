@@ -1,0 +1,62 @@
+name: CodeQL
+
+# Static application security testing (ADR-0034): JavaScript and TypeScript, including the Vue
+# single-file components, with the security-extended query suite. No build is needed.
+#
+# Off until the project owner confirms the GitHub Code Security licence for this repository and sets
+# the repository variable CODEQL_ENABLED to 'true'. Until then the job is skipped (a skipped job does
+# not fail a pull request) and nothing is uploaded.
+#
+# Results are uploaded to code scanning. The pull request fails on a new alert of severity, or
+# security severity, high or critical through the code scanning check, whose failure threshold is set
+# in the repository's code scanning settings; lower alerts are fixed or dismissed with a reason.
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'src/**'
+      - 'e2e/**'
+      - 'docker/**'
+      - '*.js'
+      - '*.ts'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/codeql.yml'
+  # Weekly re-scan with the latest queries, Mondays at 03:00 UTC. Scheduled runs use the default
+  # branch, which is development.
+  schedule:
+    - cron: '0 3 * * 1'
+
+# Cancel a superseded run of the same pull request; keep event types apart.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-javascript-typescript:
+    name: CodeQL (JavaScript/TypeScript)
+    if: vars.CODEQL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          queries: security-extended
+
+      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        with:
+          category: /language:javascript-typescript

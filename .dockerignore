@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+node_modules
+dist
+artifacts
+playwright-report
+test-results
+coverage
+*.tsbuildinfo
+Dockerfile
+.dockerignore

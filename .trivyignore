@@ -1,0 +1,50 @@
+# Accepted Trivy findings (ADR-0034). Read by the Trivy repository scan (.github/workflows/security.yml)
+# and the local gate's image scan, and checked first by scripts/check-trivyignore.sh.
+#
+# A finding is fixed, not ignored, wherever the fix is in reach. An entry is added only by a reviewed
+# pull request, is mirrored in the exceptions register of the Technical Specification, and has its own
+# comment block directly above the id:
+#
+#   # finding: the finding and where it is (package and version, image, file)
+#   # reason: why it cannot be fixed now
+#   # compensating-control: what limits the exposure until it is fixed
+#   # review-by: YYYY-MM-DD (UTC); the scan fails from the day after
+#   <finding id>
+#
+# A blank line ends a block. On review the entry is removed, or renewed with a new date and reason.
+
+# finding: CVE-2026-113425 in nginx 1.30.6-r1 (base image nginxinc/nginx-unprivileged:1.30.6-alpine): use-after-free in the mail proxy server
+# reason: no nginx-unprivileged 1.30.7 image is published yet (checked 6 December 2026: 1.30-alpine still ships nginx 1.30.6), and the base image pins the vendor package, so the Alpine upgrade in the Dockerfile does not take the fix; the mail proxy is not configured
+# compensating-control: nginx.conf serves static files over plain HTTP on port 8080 only, with no mail block, behind the Container Apps ingress
+# review-by: 2026-12-19
+CVE-2026-113425
+
+# finding: CVE-2026-121810 in nginx 1.30.6-r1 (base image nginxinc/nginx-unprivileged:1.30.6-alpine): use-after-free in a worker process when using HTTP/3
+# reason: no nginx-unprivileged 1.30.7 image is published yet (checked 6 December 2026: 1.30-alpine still ships nginx 1.30.6), and the base image pins the vendor package, so the Alpine upgrade in the Dockerfile does not take the fix; HTTP/3 is not enabled
+# compensating-control: nginx.conf has one listener, plain HTTP on port 8080, with no quic or http3 directive; clients reach it only through the Container Apps ingress
+# review-by: 2026-12-19
+CVE-2026-121810
+
+# finding: CVE-2026-123007 in nginx 1.30.6-r1 (base image nginxinc/nginx-unprivileged:1.30.6-alpine): flow control window overflow in HTTP/2
+# reason: no nginx-unprivileged 1.30.7 image is published yet (checked 6 December 2026: 1.30-alpine still ships nginx 1.30.6), and the base image pins the vendor package, so the Alpine upgrade in the Dockerfile does not take the fix; HTTP/2 is not enabled
+# compensating-control: nginx.conf has one listener, plain HTTP on port 8080, with no http2 directive; clients reach it only through the Container Apps ingress
+# review-by: 2026-12-19
+CVE-2026-123007
+
+# finding: CVE-2026-123633 in nginx 1.30.6-r1 (base image nginxinc/nginx-unprivileged:1.30.6-alpine): use-after-free in a worker process when using HTTP/2
+# reason: no nginx-unprivileged 1.30.7 image is published yet (checked 6 December 2026: 1.30-alpine still ships nginx 1.30.6), and the base image pins the vendor package, so the Alpine upgrade in the Dockerfile does not take the fix; HTTP/2 is not enabled
+# compensating-control: nginx.conf has one listener, plain HTTP on port 8080, with no http2 directive; clients reach it only through the Container Apps ingress
+# review-by: 2026-12-19
+CVE-2026-123633
+
+# finding: CVE-2026-118899 in nginx 1.30.6-r1 (base image nginxinc/nginx-unprivileged:1.30.6-alpine): denial of service through a crafted TLS connection
+# reason: no nginx-unprivileged 1.30.7 image is published yet (checked 6 December 2026: 1.30-alpine still ships nginx 1.30.6), and the base image pins the vendor package, so the Alpine upgrade in the Dockerfile does not take the fix; nginx does not terminate TLS
+# compensating-control: nginx.conf has no ssl listener; TLS ends at Cloudflare and the Container Apps ingress, which forward plain HTTP to port 8080
+# review-by: 2026-12-19
+CVE-2026-118899
+
+# finding: CVE-2026-123634 in nginx 1.30.6-r1 (base image nginxinc/nginx-unprivileged:1.30.6-alpine): use-after-free in the resolver
+# reason: no nginx-unprivileged 1.30.7 image is published yet (checked 6 December 2026: 1.30-alpine still ships nginx 1.30.6), and the base image pins the vendor package, so the Alpine upgrade in the Dockerfile does not take the fix; no resolver is configured
+# compensating-control: nginx.conf has no resolver directive and proxies nothing, so nginx makes no DNS lookups at run time
+# review-by: 2026-12-19
+CVE-2026-123634

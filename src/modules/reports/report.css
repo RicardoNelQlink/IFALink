@@ -1,0 +1,144 @@
+/* What the report screens share (frames 59a to 59e): the section bar, the tables and the notes. */
+.report-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 1rem 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--bg-subtle);
+}
+
+.report-section__heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.report-section__note,
+.report-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.report-note {
+  margin-top: 0.75rem;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report-table th,
+.report-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.report-table thead th {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.report-table tbody th {
+  font-weight: 400;
+}
+
+.report-table .report-table__number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.report-table tfoot th,
+.report-table tfoot td,
+.report-table .report-table__strong {
+  font-weight: 600;
+}
+
+.report-table tfoot th,
+.report-table tfoot td {
+  border-bottom: 0;
+}
+
+.report-table a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.report-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.report-card {
+  padding: 1rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+
+.report-card__heading {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+/* The freshness notices above a report (frames 59o to 59q; ADR-0060 decisions 2 and 3). */
+.report-notice {
+  display: flex;
+  gap: 0.75rem 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--status-info);
+  border-left-width: 4px;
+  border-radius: var(--radius-card);
+  background: var(--status-info-soft);
+  color: var(--text-primary);
+}
+
+.report-notice--warning {
+  border-color: var(--status-warning);
+  background: var(--status-warning-soft);
+}
+
+.report-notice--danger {
+  border-color: var(--status-danger);
+  background: var(--status-danger-soft);
+}
+
+.report-notice__title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.report-notice__text {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.report-notice__action {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -1,0 +1,62 @@
+name: Security
+
+# Trivy repository scan (ADR-0034): known vulnerabilities in the npm lock file, misconfiguration in
+# the Dockerfile, and secrets, over the whole repository. Fails on a HIGH or CRITICAL finding that has
+# a fix. Accepted findings live in .trivyignore; scripts/check-trivyignore.sh fails the job when an
+# entry is undocumented or past its review date. Container images are scanned where they are built
+# (the local gate's image-scan step, and the image deployment workflow before it pushes an image,
+# once that workflow exists).
+#
+# No path filter: this is a required check, a workflow skipped by a path filter leaves a required
+# check pending, and the scan takes about a minute.
+on:
+  pull_request:
+    branches: [development, main]
+
+# Cancel a superseded run of the same pull request; keep event types apart.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Pinned by version and digest. Change only by pull request, together with the local gate
+  # (TRIVY_IMAGE in scripts/ci-local.steps.sh).
+  TRIVY_IMAGE: aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c
+
+jobs:
+  trivy-repository-scan:
+    name: Trivy repository scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the ignore file
+        run: sh scripts/check-trivyignore.sh .trivyignore
+
+      - name: Vulnerability database cache key
+        id: cache-key
+        run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      # The database is published several times a day; one cache entry per day, and Trivy refreshes a
+      # restored database itself when it is out of date.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/trivy-cache
+          key: trivy-db-${{ steps.cache-key.outputs.day }}
+          restore-keys: trivy-db-
+
+      - name: Scan the repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy-cache"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e TRIVY_CACHE_DIR=/cache -v "$RUNNER_TEMP/trivy-cache:/cache" \
+            -v "$GITHUB_WORKSPACE:/src:ro" -w /src \
+            "$TRIVY_IMAGE" fs --skip-version-check --no-progress \
+            --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --ignore-unfixed \
+            --ignorefile .trivyignore --skip-dirs .git --exit-code 1 .
