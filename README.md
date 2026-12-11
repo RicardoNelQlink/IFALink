@@ -2,7 +2,7 @@
 
 Vue 3 web application for the IFALink Phase 1 Unified Admin System.
 
-Part of the IFALink platform. The specification, decision records and standards are in the meta repository `DeisTech/IFALink`; clone this repository into its `ifalink-web/` folder.
+Part of the IFALink platform. The specification, decision records and standards are in the meta repository `RicardoNelQlink/IFALink-Docs`; clone this repository into its `ifalink-web/` folder.
 
 ## Getting started
 

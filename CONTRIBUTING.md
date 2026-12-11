@@ -1,6 +1,6 @@
 # Contributing to IFALink Web
 
-Component repository of the IFALink Phase 1 Unified Admin System (`DeisTech/IFALink-Web`). The specification, decision records, standards and working conventions live in the meta repository, checked out one folder up. Read them first.
+Component repository of the IFALink Phase 1 Unified Admin System (`RicardoNelQlink/IFALink`). The specification, decision records, standards and working conventions live in the meta repository, checked out one folder up. Read them first.
 
 ## This repository
 

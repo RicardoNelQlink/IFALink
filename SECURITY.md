@@ -1,6 +1,6 @@
 # Security policy
 
-This repository, `DeisTech/IFALink-Web`, is part of the IFALink Phase 1 Unified Admin System, built and maintained by Deis Technologies. It holds the web application.
+This repository, `RicardoNelQlink/IFALink`, is part of the IFALink Phase 1 Unified Admin System, built and maintained by Deis Technologies. It holds the web application.
 
 ## Reporting a vulnerability
 
